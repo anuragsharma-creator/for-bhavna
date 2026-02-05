@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Bhavna ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(180deg, #ffafbd 0%, #ffc3a0 100%);
+        }
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(-5%); }
+            50% { transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="gradient-bg h-screen flex flex-col items-center justify-center overflow-hidden">
+    <div id="question-container" class="text-center">
+        <img id="bear-img" src="https://media.tenor.com/j8ae-Y1TX98AAAAj/notes-cute.gif" alt="Cute Bear" class="mx-auto h-40 mb-4">
+        <h1 class="text-4xl font-bold text-red-600 mb-8">Will you be my Valentine, Bhavna? ❤️</h1>
+        <div class="flex gap-4 items-center justify-center" id="buttons">
+            <button id="yesBtn" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-lg transition-all" onclick="celebrate()">
+                Yes
+            </button>
+            <button id="noBtn" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-6 rounded-lg transition-all">
+                No
+            </button>
+        </div>
+    </div>
+
+    <div id="celebration" class="hidden text-center">
+        <img src="https://media.tenor.com/gU_Pb_9S3UAAAAAj/bear-kiss-bear-kisses.gif" alt="Kiss" class="mx-auto h-60 mb-4">
+        <h1 class="text-5xl font-bold text-red-600">Yay! I love you, Bhavna! ❤️</h1>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionContainer = document.getElementById('question-container');
+        const celebration = document.getElementById('celebration');
+        
+        const noTexts = [
+            "Are you sure?", "Think again!", "Bhavna, please?", 
+            "Don't do this to me!", "I'll be very sad...", "I'm crying now..."
+        ];
+        let noCount = 0;
+
+        noBtn.addEventListener('click', () => {
+            noCount++;
+            // Make Yes button bigger
+            const newSize = 16 + (noCount * 20); 
+            yesBtn.style.fontSize = `${newSize}px`;
+            yesBtn.style.padding = `${noCount * 5 + 10}px ${noCount * 10 + 20}px`;
+            
+            // Change No button text
+            if (noCount < noTexts.length) {
+                noBtn.innerHTML = noTexts[noCount];
+            } else {
+                noBtn.innerHTML = "Just say Yes! ❤️";
+            }
+        });
+
+        function celebrate() {
+            questionContainer.classList.add('hidden');
+            celebration.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
